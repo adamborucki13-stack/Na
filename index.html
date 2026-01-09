@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>ACCESS</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: #00ff00;
+        font-family: monospace;
+        overflow: hidden;
+        cursor: none;
+    }
+
+    #terminal {
+        padding: 20px;
+        font-size: 16px;
+        white-space: pre-line;
+    }
+
+    #eye {
+        position: fixed;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: white;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+    }
+
+    #pupil {
+        width: 30px;
+        height: 30px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 45px;
+        left: 45px;
+    }
+
+    #warning {
+        position: fixed;
+        inset: 0;
+        background: black;
+        color: #00ff00;
+        font-size: 42px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        letter-spacing: 3px;
+    }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="eye">
+    <div id="pupil"></div>
+</div>
+
+<div id="warning">
+    DOSTĘP UZYSKANY
+</div>
+
+<script>
+const lines = [
+    "Initializing connection...",
+    "Locating device...",
+    "Bypassing security...",
+    "Access granted.",
+    "Downloading data ███░░░░░░░ 30%",
+    "Downloading data ███████░░░ 70%",
+    "Downloading data ██████████ 100%",
+    "",
+    "Połączenie stabilne."
+];
+
+let terminal = document.getElementById("terminal");
+let i = 0;
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 700);
+    } else {
+        startEye();
+    }
+}
+
+typeLine();
+
+// 👁️ OKO ŚLEDZĄCE KURSOR
+const eye = document.getElementById("eye");
+const pupil = document.getElementById("pupil");
+
+function startEye() {
+    eye.style.display = "block";
+}
+
+document.addEventListener("mousemove", e => {
+    const rect = eye.getBoundingClientRect();
+    const eyeX = rect.left + rect.width / 2;
+    const eyeY = rect.top + rect.height / 2;
+
+    const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+    const radius = 25;
+
+    pupil.style.left = 45 + Math.cos(angle) * radius + "px";
+    pupil.style.top = 45 + Math.sin(angle) * radius + "px";
+});
+
+// ⛔ ZNIKNIĘCIE STRONY → KOMUNIKAT
+setTimeout(() => {
+    document.body.innerHTML = "";
+    document.body.style.background = "black";
+
+    const warning = document.getElementById("warning");
+    document.body.appendChild(warning);
+    warning.style.display = "flex";
+}, 15000);
+</script>
+
+</body>
+</html>
